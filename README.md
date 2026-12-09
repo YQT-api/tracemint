@@ -20,8 +20,11 @@ never filled in.
 
 ## What the agent does (autonomously)
 
-1. **Resolve** — ticker → Solana mint via CoinGecko pool search
-   (highest-liquidity exact-symbol pool), or accept a mint address directly.
+1. **Resolve** — ticker → Solana mint via CoinGecko pool search, ranked by
+   exact symbol, then CoinGecko-listed (`coingecko_coin_id`), then liquidity —
+   so a spoof token with deeper liquidity cannot impersonate the real one
+   (verified live: a fake BONK pool held ~9x the real BONK liquidity).
+   A mint address can also be given directly.
 2. **Gather** — market data, security metadata, top pools, 30-day OHLCV,
    top holders, and same-category comparables. Partial failures degrade
    gracefully and are reported as data gaps.
